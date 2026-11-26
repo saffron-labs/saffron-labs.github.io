@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,63643,t=>{t.q("/_next/static/media/hana-ui.1y8z0draci_18.wasm")}]);
