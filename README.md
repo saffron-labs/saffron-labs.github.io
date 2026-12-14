@@ -100,3 +100,10 @@ The home, About, Contact, Work, **Products** and **Solutions** pages, plus `_nex
 - `services/`, `faq/`, `links/`, `scout/`, `visual-code/`, `media/`, `style.css`, `style-legacy.css` and `script.js` are unchanged and still served as before.
 - `.nojekyll` must stay so GitHub Pages serves the `_next/` folder.
 - The "Pages" table above describes the previous static pages; Home, About, Contact and Work are now the Next.js versions.
+
+## Social posters
+
+`posters/<Post ID>.jpg` holds every Social Autopilot poster at 1080 px, so the Scout app and the Social
+Autopilot sheet have a permanent image link (`https://saffronlabs.in/posters/<Post ID>.jpg`). The image
+service's own links expire. Full-size originals stay in the `posters` branch of `saffron-social-autopilot`.
+Not linked from any page.
