@@ -5,6 +5,7 @@
 
 No dependencies. See "Blog" in README.md for what a post file looks like.
 """
+import hashlib
 import html
 import json
 import re
@@ -52,10 +53,27 @@ def inline(text):
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
 
 
+def prompt_box(text):
+    """A prompt in its own box with a Copy button (blog/copy.js). The text is copied exactly as written."""
+    return ('<div class="prompt"><div class="prompt-bar"><span>Prompt</span>'
+            '<button type="button" class="copy" aria-live="polite" hidden>Copy</button></div>'
+            f'<pre tabindex="0">{esc(text, quote=False)}</pre></div>')
+
+
 def to_html(body):
-    """Headings (##), lists (-), **bold**, [links](https://...) and paragraphs."""
+    """Headings (##), lists (-), **bold**, [links](https://...), prompts to copy (```prompt ... ```) and paragraphs."""
     out = []
-    for block in re.split(r"\n\s*\n", body):
+    parts = re.split(r"^```prompt[ \t]*\n(.*?)\n```[ \t]*$", body, flags=re.M | re.S)
+    if any("```" in part for part in parts):
+        raise SystemExit("A prompt box isn't closed. Start it with ```prompt and end it with ``` on lines of their own.")
+    for number, part in enumerate(parts):
+        out += [prompt_box(part.strip())] if number % 2 else blocks(part)
+    return "\n".join(out)
+
+
+def blocks(body):
+    out = []
+    for block in filter(None, map(str.strip, re.split(r"\n\s*\n", body))):
         if block.startswith("## "):
             out.append(f"<h2>{inline(block[3:])}</h2>")
         elif block.startswith("- "):
@@ -63,7 +81,12 @@ def to_html(body):
             out.append(f"<ul>{items}</ul>")
         else:
             out.append(f"<p>{inline(' '.join(block.splitlines()))}</p>")
-    return "\n".join(out)
+    return out
+
+
+def fresh(name):
+    """The file's address with a mark that changes when the file does, so browsers don't keep an old copy."""
+    return f"/blog/{name}?v={hashlib.sha256((BLOG / name).read_bytes()).hexdigest()[:8]}"
 
 
 def page(title, description, path, main, image=None, extra=""):
@@ -85,7 +108,7 @@ def page(title, description, path, main, image=None, extra=""):
 {picture}
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/blog/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="{fresh('blog.css')}">
 {extra}
 </head>
 <body>
@@ -137,6 +160,8 @@ def post_page(post):
 <p class="note">Facts checked against the sources on {post['day']}. Spotted a mistake? Write to <a href="mailto:hello@saffronlabs.in">hello@saffronlabs.in</a>.</p>
 </article>"""
     extra = f'<meta property="og:type" content="article"><script type="application/ld+json">{data}</script>'
+    if 'class="prompt"' in main:
+        extra += f'<script src="{fresh("copy.js")}" defer></script>'
     return page(post["title"], post["description"], path, main, post.get("image"), extra)
 
 

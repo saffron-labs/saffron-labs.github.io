@@ -77,6 +77,11 @@ h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.06; letter-spacing: -.03e
 .text strong { font-weight: 600; color: var(--ink); }
 .text a, .note a { text-underline-offset: 3px; text-decoration-color: #a1a1aa; }
 .text a:hover, .note a:hover { text-decoration-color: currentColor; }
+.prompt { margin: 24px 0; border: 1px solid #d4d4d8; border-radius: 16px; background: var(--pale); overflow: hidden; }
+.prompt-bar { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: 8px 8px 8px 24px; border-bottom: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 500; color: var(--soft); }
+.prompt pre { margin: 0; padding: 20px 24px 24px; font: inherit; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy { min-width: 104px; height: 44px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; font: 500 15px/1 Geist, system-ui, sans-serif; cursor: pointer; }
+.copy:hover { background: var(--body); }
 .note { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--soft); }
 
 /* Footer */

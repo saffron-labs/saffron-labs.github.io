@@ -13,7 +13,8 @@ source: Blood's release and limits | The New Stack | https://thenewstack.io/open
 
 Paste this into the AI you code with, together with your code. It works best in a tool that can run code, because it asks the AI to run tests and not just read.
 
-"Check this code for me before I ship it. Don't rewrite it yet.
+```prompt
+Check this code for me before I ship it. Don't rewrite it yet.
 
 1. Write down what each function promises: what goes in, what must always be true of what comes out, and what must never happen. Use plain sentences. If a promise isn't written in the code or the comments, mark it GUESS.
 
@@ -25,7 +26,8 @@ Paste this into the AI you code with, together with your code. It works best in 
 
 5. End with three lists: BROKEN (with the smallest input), HELD (with how many inputs you tried), and NOT CHECKED (every GUESS, and anything you couldn't test). Put the GUESS items to me as yes or no questions.
 
-Passing these tests is not proof. Say so if I treat it like proof."
+Passing these tests is not proof. Say so if I treat it like proof.
+```
 
 Steps 1 and 5 borrow the idea behind Rattle: say what the code promises. Steps 2 and 4 borrow the idea behind Blood: attack it with random inputs, then find the smallest one that breaks it.
 

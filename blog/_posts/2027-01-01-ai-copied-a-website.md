@@ -35,11 +35,13 @@ The code is free, but you need your own AI key from OpenAI, Anthropic or Google,
 
 These are our words. The square brackets mark three places where we cut file names and a sentence about our own setup.
 
-"Turn the screenshot at [file name] into a working web page that looks and behaves as close to it as you can. Save it as one self-contained file: [file name] (HTML, CSS and JavaScript in the one file, nothing loaded from the internet).
+```prompt
+Turn the screenshot at [file name] into a working web page that looks and behaves as close to it as you can. Save it as one self-contained file: [file name] (HTML, CSS and JavaScript in the one file, nothing loaded from the internet).
 
 Look only at that one picture. Don't open any website, search the web, or read other files. No image files are available, so build everything you see, including the product, in code. Two things to leave out: where the company's logo is, write the plain word BRAND; and don't draw any recognisable person in the small thumbnails.
 
-Anything that looks clickable should do something sensible. This is a single attempt: write the file, and finish. [One sentence about our setup.] When done, reply in under 120 words with what you built, what you had to guess because a screenshot doesn't show it, and what doesn't really work."
+Anything that looks clickable should do something sensible. This is a single attempt: write the file, and finish. [One sentence about our setup.] When done, reply in under 120 words with what you built, what you had to guess because a screenshot doesn't show it, and what doesn't really work.
+```
 
 The last line is worth keeping. It makes the AI tell you what it guessed.
 

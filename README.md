@@ -36,6 +36,16 @@ Every page except Contact ends with a "Let's talk →" band linking to `/contact
 
 The lines between the two `---` are the settings: `title`, `description` and `date` are required. `reel` (the reel's number), `image` with `image_alt` (1200 by 630 px, in `blog/images/`) and one `source: Name | What it is | https://link` line per source are optional. Below them, `##` is a heading, `-` a list item, `**bold**` is bold and `[words](https://link)` is a link. No videos on the blog.
 
+Put every prompt in a copy box. It gets a Copy button, and people copy exactly what is between the two marker lines, so leave out quote marks around it:
+
+````
+```prompt
+Check this code for me before I ship it.
+
+1. The first step.
+```
+````
+
 Write a company's claim as its claim, link the original source, and check every fact against it.
 
 The blog has its own styles (`blog/blog.css`) and font file, so a new Next.js build doesn't touch it. `python3 blog/add-to-menu.py` puts the Blog link in the built pages' menu and footer: run it after copying in a new build, unless the Next.js project has the link by then.
