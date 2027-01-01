@@ -1,5 +1,5 @@
 ---
-title: Robot football, a 4-person AI model, and a doubled AI bill
+title: Robot football, a giant AI model from 4 people, and a doubled bill
 description: Three AI stories from 31 December and 1 January, with the original source for each and one thing to check today.
 date: 2027-01-01
 reel: V1
