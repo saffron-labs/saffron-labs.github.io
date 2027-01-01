@@ -113,6 +113,7 @@ The home, About, Contact, Work, **Products** and **Solutions** pages, plus `_nex
 - The previous hidden Products page (free tools) moved to `/free-tools/`.
 - `services/`, `faq/`, `links/`, `scout/`, `visual-code/`, `media/`, `style.css`, `style-legacy.css` and `script.js` are unchanged and still served as before.
 - `.nojekyll` must stay so GitHub Pages serves the `_next/` folder.
+- The home page's 3D robot is wrapped in an error boundary, so the page stays up where the robot can't load (no WebGL, or the scene is blocked). This was added in the built file `_next/static/chunks/042w2dbyz1z3ub.js`: put the same boundary around the Spline scene in the Next.js project before the next build, or it will be lost.
 - The "Pages" table above describes the previous static pages; Home, About, Contact and Work are now the Next.js versions.
 
 ## Social posters
