@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI copied a website from one screenshot. Here&#x27;s what it got wrong | Saffron Labs</title>
+<meta name="description" content="Our test on a real product page, with the free tool, the exact prompt we used and a checklist of what a screenshot can&#x27;t show.">
+<link rel="canonical" href="https://saffronlabs.in/blog/ai-copied-a-website/">
+<meta property="og:title" content="AI copied a website from one screenshot. Here&#x27;s what it got wrong">
+<meta property="og:description" content="Our test on a real product page, with the free tool, the exact prompt we used and a checklist of what a screenshot can&#x27;t show.">
+<meta property="og:url" content="https://saffronlabs.in/blog/ai-copied-a-website/">
+<meta property="og:site_name" content="Saffron Labs">
+
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/blog/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="og:type" content="article"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "AI copied a website from one screenshot. Here's what it got wrong", "description": "Our test on a real product page, with the free tool, the exact prompt we used and a checklist of what a screenshot can't show.", "datePublished": "2027-01-01", "url": "https://saffronlabs.in/blog/ai-copied-a-website/", "author": {"@type": "Organization", "name": "Saffron Labs", "url": "https://saffronlabs.in"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wide bar">
+<a class="logo" href="/" aria-label="Saffron Labs home"><svg width="28" height="28" viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 35V8M21 35L8 12M21 35L34 12"/><g fill="currentColor" stroke="none"><circle cx="21" cy="7" r="2.8"/><circle cx="8" cy="12" r="2.8"/><circle cx="34" cy="12" r="2.8"/><circle cx="21" cy="35" r="2.8"/></g></svg>SAFFRON LABS</a>
+<nav class="menu" aria-label="Main"><a href="/products/">Products</a><a href="/solutions/">Solutions</a><a href="/work/">Work</a><a href="/blog/" aria-current=page>Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+<a class="button small" href="/contact/">Book a call</a>
+<details class="phone-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg></summary>
+<nav aria-label="Mobile"><a href="/products/">Products</a><a href="/solutions/">Solutions</a><a href="/work/">Work</a><a href="/blog/" aria-current=page>Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="button" href="/contact/">Book a call</a></nav></details>
+</div></header>
+<main id="main">
+<article class="post">
+<p class="meta"><a href="/blog/">Blog</a><time datetime="2027-01-01">1 January 2027</time> <span class="tag">Reel #V2</span></p>
+<h1>AI copied a website from one screenshot. Here&#x27;s what it got wrong</h1>
+<p class="lead">Our test on a real product page, with the free tool, the exact prompt we used and a checklist of what a screenshot can&#x27;t show.</p>
+<section class="sources"><h2>The sources</h2><ul><li><a href="https://in.nothing.tech/products/headphone-1-pro"><strong>The real page</strong><span>Nothing&#x27;s Headphone (1) Pro page, India store</span></a></li><li><a href="https://github.com/abi/screenshot-to-code"><strong>The free tool</strong><span>screenshot-to-code by Abi Raja, on GitHub</span></a></li></ul></section>
+
+<div class="text">
+<h2>The test</h2>
+<p>On 1 January 2027 we gave Claude one screenshot of Nothing's headphone page and one try. It had no photos and couldn't open the website. About six minutes later it had built a working page.</p>
+<p><strong>We tested with Claude, not with the tool below.</strong> It was one run on one page, so another try can turn out better or worse. We have no link to Nothing, and the copy stays unpublished.</p>
+<h2>What it got right</h2>
+<ul><li><strong>The first screen:</strong> nearly identical, with the headphones drawn in code.</li><li><strong>The colour menu:</strong> it opens, and you can pick a colour.</li></ul>
+<h2>What it got wrong</h2>
+<ul><li><strong>Motion:</strong> the real headphones turn, and split open when you scroll. The copy's picture doesn't.</li><li><strong>Colour:</strong> the real second colour is white. The copy guessed silver.</li><li><strong>Battery and price:</strong> the copy wrote "Not shown in the screenshot". That's honest, but it isn't a product page.</li><li><strong>Everything below the first screen:</strong> it made up its own sections, and added a bag button that the real page didn't show us.</li></ul>
+<h2>The free tool</h2>
+<p><a href="https://github.com/abi/screenshot-to-code">screenshot-to-code</a> turns a screenshot into code, in HTML, React or Vue. It's open source under the MIT licence.</p>
+<p>The code is free, but you need your own AI key from OpenAI, Anthropic or Google, and they may charge for what you use. The setup steps are on its GitHub page. Its maker also links a hosted website, so check the price there before you use that one.</p>
+<h2>The exact prompt we used</h2>
+<p>These are our words. The square brackets mark three places where we cut file names and a sentence about our own setup.</p>
+<p>"Turn the screenshot at [file name] into a working web page that looks and behaves as close to it as you can. Save it as one self-contained file: [file name] (HTML, CSS and JavaScript in the one file, nothing loaded from the internet).</p>
+<p>Look only at that one picture. Don't open any website, search the web, or read other files. No image files are available, so build everything you see, including the product, in code. Two things to leave out: where the company's logo is, write the plain word BRAND; and don't draw any recognisable person in the small thumbnails.</p>
+<p>Anything that looks clickable should do something sensible. This is a single attempt: write the file, and finish. [One sentence about our setup.] When done, reply in under 120 words with what you built, what you had to guess because a screenshot doesn't show it, and what doesn't really work."</p>
+<p>The last line is worth keeping. It makes the AI tell you what it guessed.</p>
+<h2>The checklist: tell it what a screenshot can't show</h2>
+<p>Each point comes from something our copy missed. We haven't run a second test with the checklist yet, so treat it as a starting point.</p>
+<ul><li><strong>Colours:</strong> list every option by name, and say what changes when someone picks one.</li><li><strong>Battery and other facts:</strong> give the real battery life, weight and anything else you want shown.</li><li><strong>Price:</strong> give the price and the currency, or say to leave it out.</li><li><strong>Hidden sections:</strong> list what comes below the first screen, in order. Add a screenshot of each if you can.</li><li><strong>Motion:</strong> say what moves, and when. For example, "the product splits open as you scroll".</li><li><strong>Buttons:</strong> say what each one does, and which ones not to add.</li><li><strong>Gaps:</strong> ask it to list every guess at the end.</li></ul>
+<p>Use this for your own page or your own idea. Copying another company's page and putting it online can get you into trouble.</p>
+<p><strong>Try today:</strong> take a screenshot of a page you made, write the seven points for it, and compare the result with your real page.</p>
+</div>
+<p class="note">Facts checked against the sources on 1 January 2027. Spotted a mistake? Write to <a href="mailto:hello@saffronlabs.in">hello@saffronlabs.in</a>.</p>
+</article>
+</main>
+<footer><div class="wide columns">
+<div><a class="logo" href="/" aria-label="Saffron Labs home"><svg width="28" height="28" viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 35V8M21 35L8 12M21 35L34 12"/><g fill="currentColor" stroke="none"><circle cx="21" cy="7" r="2.8"/><circle cx="8" cy="12" r="2.8"/><circle cx="34" cy="12" r="2.8"/><circle cx="21" cy="35" r="2.8"/></g></svg>SAFFRON LABS</a><p>Intelligent solutions, crafted in India.</p></div>
+<div><h2>Explore</h2><a href="/products/">Products</a><a href="/solutions/">Solutions</a><a href="/work/">Work</a><a href="/blog/">Blog</a></div>
+<div><h2>Studio</h2><a href="/about/">About</a><a href="/services/">Services</a><a href="/faq/">FAQs</a><a href="/contact/">Contact</a></div>
+<div><h2>Get in touch</h2><a href="mailto:hello@saffronlabs.in">hello@saffronlabs.in</a><a href="https://wa.me/918281696632">WhatsApp</a><a href="https://www.instagram.com/saffron.labs/">Instagram</a></div>
+</div><p class="end">© 2027 Saffron Labs. Based in India, working everywhere.</p></footer>
+</body>
+</html>
