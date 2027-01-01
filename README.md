@@ -26,6 +26,20 @@ Every page except Contact ends with a "Let's talk →" band linking to `/contact
 
 `visual-code/index.html` is a built file. Its source lives in the Visual Code repository; rebuild there (`node build.js`) and copy `site.html` over this file to update it. The app runs entirely in the visitor's browser, so it adds no server load beyond serving one file of about 190 KB.
 
+## Blog
+
+`/blog/` lists the posts, and each post has its own page with its sources at the top. To add one:
+
+1. Add a file to `blog/_posts/` named like `2027-01-31-short-title.md` (copy an existing one). The part after the date becomes the address: `/blog/short-title/`.
+2. Run `python3 blog/build.py`. It needs nothing installed.
+3. Commit the new file and the pages it built.
+
+The lines between the two `---` are the settings: `title`, `description` and `date` are required. `reel` (the reel's number), `image` with `image_alt` (1200 by 630 px, in `blog/images/`) and one `source: Name | What it is | https://link` line per source are optional. Below them, `##` is a heading, `-` a list item, `**bold**` is bold and `[words](https://link)` is a link. No videos on the blog.
+
+Write a company's claim as its claim, link the original source, and check every fact against it.
+
+The blog has its own styles (`blog/blog.css`) and font file, so a new Next.js build doesn't touch it. `python3 blog/add-to-menu.py` puts the Blog link in the built pages' menu and footer: run it after copying in a new build, unless the Next.js project has the link by then.
+
 ## Shared parts
 
 There's no build step, so the **header, menu and footer are copied into every page**. If you change one (a new menu item, a new phone number), change it in all six pages. The menu marks the current page with `aria-current="page"`, so move that attribute when you copy it.
@@ -99,6 +113,7 @@ The home, About, Contact, Work, **Products** and **Solutions** pages, plus `_nex
 - The previous hidden Products page (free tools) moved to `/free-tools/`.
 - `services/`, `faq/`, `links/`, `scout/`, `visual-code/`, `media/`, `style.css`, `style-legacy.css` and `script.js` are unchanged and still served as before.
 - `.nojekyll` must stay so GitHub Pages serves the `_next/` folder.
+- The home page's 3D robot is wrapped in an error boundary, so the page stays up where the robot can't load (no WebGL, or the scene is blocked). This was added in the built file `_next/static/chunks/042w2dbyz1z3ub.js`: put the same boundary around the Spline scene in the Next.js project before the next build, or it will be lost.
 - The "Pages" table above describes the previous static pages; Home, About, Contact and Work are now the Next.js versions.
 
 ## Social posters
