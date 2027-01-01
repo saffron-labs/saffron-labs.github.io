@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who checks the code AI writes? Two new languages, and a prompt you can use today | Saffron Labs</title>
+<meta name="description" content="Rattle wants proof before it builds. Blood throws random inputs at your code. Neither is ready for real products, so here is a checking prompt for the language you already use, with our honest test result.">
+<link rel="canonical" href="https://saffronlabs.in/blog/who-checks-ai-code/">
+<meta property="og:title" content="Who checks the code AI writes? Two new languages, and a prompt you can use today">
+<meta property="og:description" content="Rattle wants proof before it builds. Blood throws random inputs at your code. Neither is ready for real products, so here is a checking prompt for the language you already use, with our honest test result.">
+<meta property="og:url" content="https://saffronlabs.in/blog/who-checks-ai-code/">
+<meta property="og:site_name" content="Saffron Labs">
+
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/blog/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/blog/blog.css">
+<meta property="og:type" content="article"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Who checks the code AI writes? Two new languages, and a prompt you can use today", "description": "Rattle wants proof before it builds. Blood throws random inputs at your code. Neither is ready for real products, so here is a checking prompt for the language you already use, with our honest test result.", "datePublished": "2027-01-01", "url": "https://saffronlabs.in/blog/who-checks-ai-code/", "author": {"@type": "Organization", "name": "Saffron Labs", "url": "https://saffronlabs.in"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wide bar">
+<a class="logo" href="/" aria-label="Saffron Labs home"><svg width="28" height="28" viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 35V8M21 35L8 12M21 35L34 12"/><g fill="currentColor" stroke="none"><circle cx="21" cy="7" r="2.8"/><circle cx="8" cy="12" r="2.8"/><circle cx="34" cy="12" r="2.8"/><circle cx="21" cy="35" r="2.8"/></g></svg>SAFFRON LABS</a>
+<nav class="menu" aria-label="Main"><a href="/products/">Products</a><a href="/solutions/">Solutions</a><a href="/work/">Work</a><a href="/blog/" aria-current=page>Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+<a class="button small" href="/contact/">Book a call</a>
+<details class="phone-menu"><summary aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg></summary>
+<nav aria-label="Mobile"><a href="/products/">Products</a><a href="/solutions/">Solutions</a><a href="/work/">Work</a><a href="/blog/" aria-current=page>Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a><a class="button" href="/contact/">Book a call</a></nav></details>
+</div></header>
+<main id="main">
+<article class="post">
+<p class="meta"><a href="/blog/">Blog</a><time datetime="2027-01-01">1 January 2027</time> <span class="tag">Reel #V3</span></p>
+<h1>Who checks the code AI writes? Two new languages, and a prompt you can use today</h1>
+<p class="lead">Rattle wants proof before it builds. Blood throws random inputs at your code. Neither is ready for real products, so here is a checking prompt for the language you already use, with our honest test result.</p>
+<section class="sources"><h2>The sources</h2><ul><li><a href="https://github.com/anthropics/rattle"><strong>Rattle</strong><span>Anthropic&#x27;s repository and README, on GitHub</span></a></li><li><a href="https://thenewstack.io/anthropic-rattle-verified-language/"><strong>How Rattle&#x27;s build stops</strong><span>The New Stack</span></a></li><li><a href="https://blood-lang.org"><strong>Blood</strong><span>the official site</span></a></li><li><a href="https://thenewstack.io/opencode-blood-web-framework/"><strong>Blood&#x27;s release and limits</strong><span>The New Stack</span></a></li></ul></section>
+
+<div class="text">
+<h2>The prompt</h2>
+<p>Paste this into the AI you code with, together with your code. It works best in a tool that can run code, because it asks the AI to run tests and not just read.</p>
+<p>"Check this code for me before I ship it. Don't rewrite it yet.</p>
+<p>1. Write down what each function promises: what goes in, what must always be true of what comes out, and what must never happen. Use plain sentences. If a promise isn't written in the code or the comments, mark it GUESS.</p>
+<p>2. Turn each promise into a test that runs on at least 1,000 random inputs. Always include the awkward ones: zero, one, negative, empty, very large, duplicates, and values exactly on a limit.</p>
+<p>3. Run the tests. Don't tell me something passes unless you ran it.</p>
+<p>4. For every failure, shrink it to the smallest input that still breaks the promise. Show me the input, what came out, and what should have come out.</p>
+<p>5. End with three lists: BROKEN (with the smallest input), HELD (with how many inputs you tried), and NOT CHECKED (every GUESS, and anything you couldn't test). Put the GUESS items to me as yes or no questions.</p>
+<p>Passing these tests is not proof. Say so if I treat it like proof."</p>
+<p>Steps 1 and 5 borrow the idea behind Rattle: say what the code promises. Steps 2 and 4 borrow the idea behind Blood: attack it with random inputs, then find the smallest one that breaks it.</p>
+<h2>How it did in our test</h2>
+<p>On 1 January 2027 we wrote a small Python file with five shop functions and planted four mistakes in it. Then a fresh Claude session got the prompt and the file, with no hint that anything was wrong. We ran it once.</p>
+<p><strong>It caught three of the four.</strong></p>
+<ul><li><strong>Splitting a bill:</strong> rounding lost money. 1 paisa between 2 people came out as 0 and 0.</li><li><strong>Joining bookings:</strong> a short booking inside a long one cut the long one short, so booked time looked free.</li><li><strong>Free delivery:</strong> the comment said free from 500 rupees, but exactly 500 was still charged.</li></ul>
+<p><strong>It couldn't catch the fourth.</strong> The shop's refund limit was meant to be 7 days and the code said 14, but nothing in the file said so. The test for it passed. What the prompt did do was mark 14 as a guess and ask, "Is 14 days your real policy?"</p>
+<p>It also found a problem we hadn't planted: very large bills lose accuracy. And it asked 17 questions, which is a lot for five small functions.</p>
+<p>This was one run on one small program, with mistakes we made ourselves. We haven't tried it on a big project or with other AIs.</p>
+<h2>The two languages</h2>
+<p><strong>Rattle</strong>, from Anthropic, appeared on GitHub on 17 December 2026.</p>
+<ul><li><strong>The idea:</strong> you write what a function needs and what it guarantees. By default, a failed proof stops the build.</li><li><strong>The limits:</strong> it's a research preview and isn't maintained. Its README says it has known holes and asks people not to use it in production. Proofs can be switched off, and then it guarantees nothing. It only runs on 64-bit x86 Linux.</li></ul>
+<p><strong>Blood</strong>, from Anomaly, the team behind OpenCode, was released on 22 December 2026.</p>
+<ul><li><strong>The idea:</strong> it goes for speed, and it has checking built in. Its tests run on random inputs and look for a smaller input that still fails. It also has a model checker, which goes through the states a program can reach and shows the shortest path to a broken rule.</li><li><strong>The limits:</strong> it's early pre-alpha, so it will change a lot. The New Stack reports that its memory checker still accepts some unsafe programs. The speed numbers on its site are its own.</li></ul>
+<p><strong>Which one should you use?</strong> For a real product, neither yet. Read them for the ideas, and use the prompt on the code you have.</p>
+<p>This post and its reel were made with Claude, which is made by Anthropic, the company behind Rattle.</p>
+<p><strong>Try today:</strong> pick one function that handles money, dates or limits, and run the prompt on only that one.</p>
+</div>
+<p class="note">Facts checked against the sources on 1 January 2027. Spotted a mistake? Write to <a href="mailto:hello@saffronlabs.in">hello@saffronlabs.in</a>.</p>
+</article>
+</main>
+<footer><div class="wide columns">
+<div><a class="logo" href="/" aria-label="Saffron Labs home"><svg width="28" height="28" viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 35V8M21 35L8 12M21 35L34 12"/><g fill="currentColor" stroke="none"><circle cx="21" cy="7" r="2.8"/><circle cx="8" cy="12" r="2.8"/><circle cx="34" cy="12" r="2.8"/><circle cx="21" cy="35" r="2.8"/></g></svg>SAFFRON LABS</a><p>Intelligent solutions, crafted in India.</p></div>
+<div><h2>Explore</h2><a href="/products/">Products</a><a href="/solutions/">Solutions</a><a href="/work/">Work</a><a href="/blog/">Blog</a></div>
+<div><h2>Studio</h2><a href="/about/">About</a><a href="/services/">Services</a><a href="/faq/">FAQs</a><a href="/contact/">Contact</a></div>
+<div><h2>Get in touch</h2><a href="mailto:hello@saffronlabs.in">hello@saffronlabs.in</a><a href="https://wa.me/918281696632">WhatsApp</a><a href="https://www.instagram.com/saffron.labs/">Instagram</a></div>
+</div><p class="end">© 2027 Saffron Labs. Based in India, working everywhere.</p></footer>
+</body>
+</html>
